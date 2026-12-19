@@ -1,0 +1,539 @@
+<div class="site-shell" [attr.data-theme]="theme()">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#home" aria-label="Jalay Oza, home" (click)="closeMenu()">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-copy">
+          <strong>JALAY OZA</strong>
+          <small>Technical Lead <i aria-hidden="true">·</i> Architect</small>
+        </span>
+      </a>
+
+      <nav
+        class="primary-nav"
+        id="primary-navigation"
+        [class.is-open]="menuOpen()"
+        aria-label="Main navigation"
+      >
+        @for (item of navigationItems; track item.id) {
+          <a
+            [href]="'#' + item.id"
+            [class.active]="activeSection() === item.id"
+            [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+            (click)="closeMenu()"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="theme-toggle icon-button"
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          [attr.title]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        >
+          @if (theme() === 'dark') {
+            <span aria-hidden="true">☼</span>
+          } @else {
+            <span aria-hidden="true">◐</span>
+          }
+        </button>
+        <button
+          class="menu-toggle icon-button"
+          type="button"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="primary-navigation"
+          [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        >
+          <span class="menu-glyph" [class.is-open]="menuOpen()" aria-hidden="true"
+            ><i></i><i></i
+          ></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> HELLO, I'M JALAY OZA</p>
+          <p class="hero-role">
+            <span class="status-dot" aria-hidden="true"></span> {{ roleLabels[roleIndex()] }}
+          </p>
+          <h1 id="hero-title">
+            Building scalable software.<br />Leading engineering teams.<br /><span
+              >Creating impact.</span
+            >
+          </h1>
+          <p class="hero-name">
+            Jalay Oza <span>— Senior Technical Lead / Software Architect</span>
+          </p>
+          <p class="hero-intro">
+            Senior technology professional with 16+ years of experience building scalable enterprise
+            applications, leading engineering teams and delivering full-stack software solutions.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects"
+              >View my projects <span aria-hidden="true">↗</span></a
+            >
+            <a class="button button-secondary" href="#contact">Let's connect</a>
+            <a
+              class="resume-link"
+              href="/assets/jalay-oza-resume.pdf"
+              download="Jalay-Oza-Resume.pdf"
+              >Download resume <span aria-hidden="true">↓</span></a
+            >
+          </div>
+
+          <div class="hero-socials" aria-label="Social profiles">
+            @for (profile of socialProfiles; track profile.label) {
+              <a
+                [href]="profile.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="profile.label + ' profile'"
+                [title]="profile.label"
+              >
+                <span aria-hidden="true">{{ profile.shortLabel }}</span>
+              </a>
+            }
+            <a href="mailto:jalayoza@gmail.com" aria-label="Email Jalay Oza" title="Email"
+              ><span aria-hidden="true">@</span></a
+            >
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Profile photograph and technology highlights">
+          <div class="portrait-orbit orbit-one" aria-hidden="true"></div>
+          <div class="portrait-orbit orbit-two" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img
+              class="portrait"
+              src="/assets/jalay-oza.jpg"
+              alt="Jalay Oza wearing a dark blazer and white shirt in an office setting"
+              width="1433"
+              height="1843"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="floating-note note-top">
+            <span class="note-mark">16+</span><span>years building<br />software</span>
+          </div>
+          <div class="floating-note note-bottom">
+            <span class="note-pulse" aria-hidden="true"></span
+            ><span>Turning complexity<br />into clarity</span>
+          </div>
+          <span class="tech-label tech-angular">Angular</span>
+          <span class="tech-label tech-typescript">TypeScript</span>
+          <span class="tech-label tech-node">Node.js</span>
+        </div>
+      </div>
+
+      <div class="hero-proof wrap" aria-label="Career highlights">
+        <div class="proof-item">
+          <strong>16<span>+</span></strong
+          ><span>Years of experience</span>
+        </div>
+        <div class="proof-item">
+          <strong>08</strong><span>Years with Angular & TypeScript</span>
+        </div>
+        <div class="proof-item">
+          <strong>01</strong><span>Focus: people, architecture, delivery</span>
+        </div>
+        <a class="scroll-cue" href="#about"
+          ><span>Scroll to explore</span><span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT ME</p>
+          <h2 id="about-title">
+            Engineering experience<br /><span>meets technical leadership.</span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead-copy">
+              I build software that helps teams make complicated work feel clear, dependable and
+              easier to evolve.
+            </p>
+            <p>
+              I’m a Senior Technical Lead / Architect with 16+ years in software development,
+              including 8 years focused on Angular and TypeScript. My work spans enterprise
+              applications, full-stack delivery and guiding teams through the decisions that shape
+              maintainable products.
+            </p>
+            <p>
+              I work across technical design, implementation, testing, code reviews, CI/CD and
+              production support. Today, I’m focused on enterprise Direct Tax Compliance and
+              financial management applications at BDO India LLP.
+            </p>
+            <a class="text-link" href="#experience"
+              >Explore my journey <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="about-values reveal">
+            <div class="value-card">
+              <span class="value-index">01</span>
+              <div>
+                <h3>Build with intent</h3>
+                <p>Scalable architecture and thoughtful engineering choices.</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <span class="value-index">02</span>
+              <div>
+                <h3>Lead with clarity</h3>
+                <p>Practical guidance, mentorship and shared ownership.</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <span class="value-index">03</span>
+              <div>
+                <h3>Keep improving</h3>
+                <p>Performance, delivery and developer experience that grow together.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expertise-strip reveal" aria-label="Areas of expertise">
+          <span>Full-Stack Development</span><span>Technical Leadership</span
+          ><span>Enterprise Architecture</span><span>Performance Optimization</span
+          ><span>AI-Assisted Development</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading section-heading-center reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> THE TOOLKIT <span class="eyebrow-line"></span>
+          </p>
+          <h2 id="skills-title">Technology <span>& expertise</span></h2>
+          <p>
+            Tools and practices I use to build scalable applications and help teams deliver with
+            confidence.
+          </p>
+        </div>
+
+        <div class="skills-panel reveal">
+          <div class="skill-tabs" role="group" aria-label="Filter skills by category">
+            @for (category of skillCategories; track category.id) {
+              <button
+                type="button"
+                class="skill-tab"
+                [class.is-selected]="activeSkillCategory() === category.id"
+                [attr.aria-pressed]="activeSkillCategory() === category.id"
+                (click)="selectSkillCategory(category)"
+              >
+                {{ category.label }}
+              </button>
+            }
+          </div>
+          <div class="skill-results" aria-live="polite" aria-atomic="true">
+            @for (skill of visibleSkills(); track skill; let index = $index) {
+              <div class="skill-card" [style.--item-index]="index">
+                <span class="skill-symbol" aria-hidden="true">{{ skill.charAt(0) }}</span>
+                <span>{{ skill }}</span>
+                <span class="skill-arrow" aria-hidden="true">↗</span>
+              </div>
+            }
+          </div>
+          <p class="skills-note">
+            A practical toolkit built through hands-on delivery—without arbitrary ratings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE JOURNEY SO FAR</p>
+          <h2 id="experience-title">Professional <span>journey</span></h2>
+          <p>16+ years of building, leading and delivering software across teams and industries.</p>
+        </div>
+
+        <div class="timeline">
+          @for (entry of experienceEntries; track entry.company; let index = $index) {
+            <article
+              class="experience-entry reveal"
+              [class.is-expanded]="expandedExperience() === index"
+            >
+              <span
+                class="timeline-marker"
+                [class.is-current]="index === 0"
+                aria-hidden="true"
+              ></span>
+              <div class="experience-card">
+                <button
+                  class="experience-trigger"
+                  type="button"
+                  [attr.aria-expanded]="expandedExperience() === index"
+                  [attr.aria-controls]="'experience-details-' + index"
+                  (click)="toggleExperience(index)"
+                >
+                  <span class="experience-main">
+                    <span class="experience-period"
+                      >{{ entry.period }}
+                      @if (index === 0) {
+                        <span class="current-tag">CURRENT</span>
+                      }
+                    </span>
+                    <strong>{{ entry.company }}</strong>
+                    <span class="experience-title"
+                      >{{ entry.title }}
+                      @if (entry.location) {
+                        <span> · {{ entry.location }}</span>
+                      }
+                    </span>
+                  </span>
+                  <span class="experience-toggle" aria-hidden="true">{{
+                    expandedExperience() === index ? '−' : '+'
+                  }}</span>
+                </button>
+                @if (expandedExperience() === index) {
+                  <div class="experience-details" [id]="'experience-details-' + index">
+                    <ul>
+                      @for (responsibility of entry.responsibilities; track responsibility) {
+                        <li>{{ responsibility }}</li>
+                      }
+                    </ul>
+                    <div class="technology-list" aria-label="Technologies">
+                      @for (technology of entry.technologies; track technology) {
+                        <span>{{ technology }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading projects-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> WORK THAT MATTERS</p>
+            <h2 id="projects-title">Selected <span>projects</span></h2>
+          </div>
+          <p>
+            A few applications and solutions I’ve contributed to, from healthcare and real estate to
+            online fundraising.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          @for (project of projects; track project.title; let index = $index) {
+            <article class="project-card reveal" [class.project-featured]="index === 0">
+              <div class="project-card-top">
+                <span class="project-number">0{{ index + 1 }}</span
+                ><span class="project-open" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-type">{{ project.descriptor }}</p>
+              <h3>{{ project.title }}</h3>
+              <p class="project-summary">{{ project.summary }}</p>
+              <div class="project-tech">
+                @for (technology of project.technologies.slice(0, 4); track technology) {
+                  <span>{{ technology }}</span>
+                }
+                @if (project.technologies.length > 4) {
+                  <span>+{{ project.technologies.length - 4 }}</span>
+                }
+              </div>
+              <button
+                class="project-details-button"
+                type="button"
+                (click)="openProject(project)"
+                [attr.aria-label]="'View details for ' + project.title"
+              >
+                View project details <span aria-hidden="true">→</span>
+              </button>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section education-section" id="education" aria-labelledby="education-title">
+      <div class="wrap education-layout reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> LEARNING FOUNDATION</p>
+          <h2 id="education-title">Education <span>& credentials</span></h2>
+        </div>
+        <article class="education-card">
+          <span class="education-icon" aria-hidden="true">↗</span>
+          <div>
+            <p class="education-year">2010</p>
+            <h3>Diploma in Computer Engineering</h3>
+            <p>Technical Examination Board, Gandhinagar, Gujarat, India</p>
+            <span class="credential-tag">WES Certificate Verified</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-panel reveal">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> LET'S CONNECT</p>
+          <h2 id="contact-title">
+            Have an opportunity<br />or an interesting idea?<br /><span>Let’s talk.</span>
+          </h2>
+          <p>For opportunities, projects or a good technical discussion, reach out directly.</p>
+          <div class="contact-main-links">
+            <a href="mailto:jalayoza@gmail.com"
+              >jalayoza@gmail.com <span aria-hidden="true">↗</span></a
+            >
+            <a href="tel:+919377343556">+91-9377343556 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="copy-actions">
+            <button class="button button-secondary" type="button" (click)="copyContact('email')">
+              Copy email
+            </button>
+            <button class="button button-secondary" type="button" (click)="copyContact('phone')">
+              Copy phone
+            </button>
+          </div>
+        </div>
+        <div class="contact-aside">
+          <div class="location-block">
+            <span class="aside-label">BASED IN</span><strong>Ahmedabad, Gujarat<br />India</strong>
+          </div>
+          <div class="aside-divider"></div>
+          <div class="social-block">
+            <span class="aside-label">FIND ME ONLINE</span>
+            @for (profile of socialProfiles; track profile.label) {
+              <a
+                class="social-row"
+                [href]="profile.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.title]="profile.label"
+                ><span>{{ profile.label }}</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            }
+          </div>
+          <div class="aside-divider"></div>
+          <div class="social-block">
+            <span class="aside-label">BLOGS & PERSONAL WEBSITE</span>
+            @for (site of personalWebsites; track site.label) {
+              <a
+                class="social-row"
+                [href]="site.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.title]="site.label"
+                ><span>{{ site.label }}</span
+                ><span aria-hidden="true">↗</span></a
+              >
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="brand footer-brand" href="#home" aria-label="Back to home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-copy"
+          ><strong>JALAY OZA</strong><small>Senior Technical Lead / Architect</small></span
+        >
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        @for (item of navigationItems; track item.id) {
+          <a [href]="'#' + item.id">{{ item.label }}</a>
+        }
+      </nav>
+      <div class="footer-actions">
+        <a class="footer-resume" href="/assets/jalay-oza-resume.pdf" download="Jalay-Oza-Resume.pdf"
+          >Download resume <span aria-hidden="true">↓</span></a
+        >
+        <a class="back-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© {{ currentYear }} Jalay Oza. All rights reserved.</span
+      ><a href="mailto:jalayoza@gmail.com">jalayoza@gmail.com</a>
+    </div>
+  </footer>
+
+  <dialog
+    #projectDialog
+    class="project-dialog"
+    aria-labelledby="project-dialog-title"
+    (click)="closeProjectOnBackdrop($event)"
+    (close)="activeProject.set(null)"
+  >
+    @if (activeProject(); as project) {
+      <div class="dialog-content">
+        <button
+          class="dialog-close icon-button"
+          type="button"
+          (click)="closeProject()"
+          aria-label="Close project details"
+        >
+          ×
+        </button>
+        <p class="eyebrow"><span class="eyebrow-line"></span> PROJECT DETAILS</p>
+        <p class="project-type">{{ project.descriptor }}</p>
+        <h2 id="project-dialog-title">{{ project.title }}</h2>
+        <p class="dialog-summary">{{ project.summary }}</p>
+        <div class="dialog-meta">
+          <div>
+            <span class="aside-label">ROLE</span><strong>{{ project.role }}</strong>
+          </div>
+          <div>
+            <span class="aside-label">DURATION</span><strong>{{ project.duration }}</strong>
+          </div>
+          @if (project.teamSize) {
+            <div>
+              <span class="aside-label">TEAM SIZE</span><strong>{{ project.teamSize }}</strong>
+            </div>
+          }
+        </div>
+        <h3>What I contributed</h3>
+        <ul class="dialog-highlights">
+          @for (highlight of project.highlights; track highlight) {
+            <li>{{ highlight }}</li>
+          }
+        </ul>
+        <div class="technology-list">
+          @for (technology of project.technologies; track technology) {
+            <span>{{ technology }}</span>
+          }
+        </div>
+      </div>
+    }
+  </dialog>
+
+  <div
+    class="announcement"
+    [class.is-visible]="announcement()"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    {{ announcement() }}
+  </div>
+</div>

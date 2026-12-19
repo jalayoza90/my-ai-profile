@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Profile Requirement"
+  short_description: "Implement the editable AI profile requirements"
+  default_prompt: "Read ai-profile-requirement.md and implement its requirements in this Angular project."
