@@ -56,11 +56,17 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    id: 'ai',
+    label: 'AI tools',
+    skills: ['GitHub Copilot', 'Claude', 'ChatGPT', 'Claude Code', 'AI-assisted workflows'],
+  },
+  {
     id: 'frontend',
     label: 'Frontend',
     skills: [
       'Angular',
       'TypeScript',
+      'PHP',
       'React',
       'JavaScript',
       'RxJS',
@@ -72,7 +78,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'backend',
     label: 'Backend',
-    skills: ['Node.js', 'Express.js', 'PHP', 'REST APIs'],
+    skills: ['Node.js', 'Express.js', 'PHP', 'Python', 'REST APIs'],
   },
   {
     id: 'databases',
@@ -83,11 +89,6 @@ export const skillCategories: SkillCategory[] = [
     id: 'cloud',
     label: 'Cloud & DevOps',
     skills: ['Azure DevOps', 'Git', 'Docker', 'CI/CD', 'AWS', 'Nginx'],
-  },
-  {
-    id: 'ai',
-    label: 'AI tools',
-    skills: ['GitHub Copilot', 'Claude', 'ChatGPT', 'Claude Code', 'AI-assisted workflows'],
   },
 ];
 
