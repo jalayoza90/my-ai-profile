@@ -39,14 +39,17 @@ describe('App portfolio', () => {
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
-    element
-      .querySelector<HTMLButtonElement>(
-        '[aria-label="Filter skills by category"] button:nth-child(2)',
-      )
-      ?.click();
+    const skillTabs = Array.from(
+      element.querySelectorAll<HTMLButtonElement>(
+        '[aria-label="Filter skills by category"] button',
+      ),
+    );
+    expect(skillTabs[1]?.textContent?.trim()).toBe('AI tools');
+    skillTabs.find((button) => button.textContent?.trim() === 'Frontend')?.click();
     fixture.detectChanges();
 
     expect(element.querySelector('.skill-results')?.textContent).toContain('TypeScript');
+    expect(element.querySelector('.skill-results')?.textContent).toContain('PHP');
     expect(element.querySelector('.skill-results')?.textContent).not.toContain(
       'Technical Leadership',
     );
