@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import {
   experienceEntries,
+  freelancerReviewUrl,
   navigationItems,
   personalWebsites,
   portfolioProjects,
@@ -18,6 +19,7 @@ import {
   SkillCategory,
   skillCategories,
   socialProfiles,
+  upworkProfileUrl,
 } from './portfolio-data';
 
 @Component({
@@ -35,6 +37,8 @@ export class App implements AfterViewInit, OnDestroy {
   protected readonly projects = portfolioProjects;
   protected readonly socialProfiles = socialProfiles;
   protected readonly personalWebsites = personalWebsites;
+  protected readonly freelancerReviewUrl = freelancerReviewUrl;
+  protected readonly upworkProfileUrl = upworkProfileUrl;
   protected readonly roleLabels = [
     'Senior Technical Lead',
     'Software Architect',

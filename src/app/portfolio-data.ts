@@ -21,6 +21,7 @@ export interface ExperienceEntry {
 export interface PortfolioProject {
   title: string;
   descriptor: string;
+  url?: string;
   role: string;
   duration: string;
   teamSize?: string;
@@ -35,6 +36,7 @@ export const navigationItems: NavigationItem[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -200,6 +202,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: 'Talk To Tucker',
     descriptor: 'Real Estate Web Application',
+    url: 'https://www.talktotucker.com/',
     role: 'Full Stack Developer',
     duration: '1 year',
     teamSize: '5',
@@ -232,6 +235,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: 'iDonate.ie',
     descriptor: 'Online Fundraising & Donation Platform',
+    url: 'https://www.idonate.ie/',
     role: 'Full Stack Developer',
     duration: '2 years',
     summary: 'An online fundraising and donation platform with multi-channel donation workflows.',
@@ -245,9 +249,18 @@ export const portfolioProjects: PortfolioProject[] = [
   },
 ];
 
+export const upworkProfileUrl = 'https://www.upwork.com/freelancers/~017d3eba6500b191c8';
+export const freelancerReviewUrl =
+  'https://www.freelancer.com/u/jalayoza?review_context_id=17003776&review_type=project&sb=t';
+
 export const socialProfiles = [
   { label: 'LinkedIn', shortLabel: 'in', url: 'https://linkedin.com/in/jalay-oza-475b0227' },
   { label: 'GitHub', shortLabel: 'GH', url: 'https://github.com/jalayoza90' },
+  {
+    label: 'Upwork',
+    shortLabel: 'Up',
+    url: upworkProfileUrl,
+  },
 ];
 
 export const personalWebsites = [

@@ -17,8 +17,17 @@ describe('App portfolio', () => {
     expect(element.querySelector('h1')?.textContent).toContain('Building scalable software.');
     expect(element.querySelector('#experience')).toBeTruthy();
     expect(element.querySelector('#projects')).toBeTruthy();
+    expect(element.querySelector('#testimonials')).toBeTruthy();
     expect(element.querySelector('#contact')).toBeTruthy();
     expect(element.querySelector('.portrait')?.getAttribute('src')).toBe('/assets/jalay-oza.jpg');
+    expect(element.querySelector<HTMLAnchorElement>('#testimonials a')?.href).toContain(
+      'upwork.com/freelancers/~017d3eba6500b191c8',
+    );
+    expect(
+      Array.from(element.querySelectorAll<HTMLAnchorElement>('#testimonials a')).some((link) =>
+        link.href.includes('freelancer.com/u/jalayoza?review_context_id=17003776'),
+      ),
+    ).toBe(true);
   });
 
   it('switches the color theme', async () => {
