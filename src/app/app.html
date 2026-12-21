@@ -344,8 +344,20 @@
           @for (project of projects; track project.title; let index = $index) {
             <article class="project-card reveal" [class.project-featured]="index === 0">
               <div class="project-card-top">
-                <span class="project-number">0{{ index + 1 }}</span
-                ><span class="project-open" aria-hidden="true">↗</span>
+                <span class="project-number">0{{ index + 1 }}</span>
+                @if (project.url) {
+                  <a
+                    class="project-open"
+                    [href]="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'Visit ' + project.title + ' website'"
+                    title="Visit project website"
+                    >↗</a
+                  >
+                } @else {
+                  <span class="project-open" aria-hidden="true">↗</span>
+                }
               </div>
               <p class="project-type">{{ project.descriptor }}</p>
               <h3>{{ project.title }}</h3>
@@ -368,6 +380,44 @@
               </button>
             </article>
           }
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section testimonials-section"
+      id="testimonials"
+      aria-labelledby="testimonials-title"
+    >
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> CLIENT FEEDBACK</p>
+          <h2 id="testimonials-title">Testimonials <span>& recommendations</span></h2>
+          <p>Read client testimonials and recommendations on my Upwork profile.</p>
+        </div>
+        <div class="testimonial-panel reveal">
+          <span class="testimonial-mark" aria-hidden="true">“</span>
+          <div>
+            <p>View the original client feedback on Upwork.</p>
+            <div class="testimonial-actions">
+              <a
+                class="button button-primary"
+                [href]="upworkProfileUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read testimonials on Upwork <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="button button-secondary"
+                [href]="freelancerReviewUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read review on Freelancer <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

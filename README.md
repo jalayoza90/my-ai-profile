@@ -8,6 +8,7 @@ A responsive single-page portfolio for Jalay Oza, Senior Technical Lead / Archit
 - Dark and light themes, with the selected theme saved in browser storage.
 - Mobile navigation with active-section highlighting.
 - Filterable skills, expandable experience entries and accessible project detail dialogs.
+- Testimonials section linking to client feedback on Upwork.
 - Copy email and phone actions with status feedback.
 - Downloadable resume, social links and back-to-top navigation.
 - Reduced-motion support, semantic structure and visible keyboard focus states.
