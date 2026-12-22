@@ -266,5 +266,4 @@ export const socialProfiles = [
 export const personalWebsites = [
   { label: 'Blogger', url: 'https://www.blogger.com/profile/10716653070174993005' },
   { label: 'WordPress', url: 'https://jalayoza.wordpress.com/' },
-  { label: 'Personal website', url: 'https://jalayoza.wixsite.com/jalay-oza' },
 ];
